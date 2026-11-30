@@ -278,6 +278,9 @@ dialog.dos::backdrop{background:#05080bd9;backdrop-filter:blur(3px)}
 .trailersec{padding-block:clamp(2.5rem,6vw,4rem)}
 .trailersec .wrap{text-align:center}
 .trailersec .lede{margin-inline:auto;margin-bottom:1.5rem}
+.trailerhead{display:flex;align-items:center;justify-content:center;gap:1rem;flex-wrap:wrap;margin-bottom:.75rem}
+.trailerhead h2{margin:0}
+.soundtip{display:inline-flex;align-items:center;gap:.45rem;font-size:.95rem;color:var(--ice);border:1px solid #ffffff33;background:#ffffff0d;border-radius:999px;padding:.35rem .85rem;line-height:1}
 .igwrap iframe{max-width:100%!important}
 .coverwrap{display:flex;justify-content:center}
 .realcover{display:block;width:100%;max-width:340px;height:auto;box-shadow:0 30px 60px -25px #000,0 0 0 1px #ffffff14;transform:rotate(-2deg)}
@@ -350,7 +353,10 @@ dialog.lb::backdrop{background:#05080bee}
 
 <section class="sec trailersec" aria-labelledby="trailertitle">
   <div class="wrap">
-    <h2 id="trailertitle">Tráiler</h2>
+    <div class="trailerhead">
+      <h2 id="trailertitle">Tráiler</h2>
+      <span class="soundtip"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 5 6 9H2v6h4l5 4V5z"/><path d="M15.5 8.5a5 5 0 0 1 0 7"/><path d="M19 5a9 9 0 0 1 0 14"/></svg>Activar sonido</span>
+    </div>
     <p class="lede">El libro, en movimiento.</p>
     <div class="igwrap">
       <blockquote class="instagram-media" data-instgrm-permalink="https://www.instagram.com/reel/DeFU1Z3qhTf/" data-instgrm-version="14" style="background:#0f151b;border:1px solid #ffffff22;margin:0 auto;max-width:430px;min-width:280px;width:100%;padding:0">
