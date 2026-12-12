@@ -314,6 +314,16 @@ dialog.lb::backdrop{background:#05080bee}
   *,*::before,*::after{animation:none!important;transition:none!important}
   html{scroll-behavior:auto}
 }
+
+/* ---------- POPUP SOBRE EL AUTOR ---------- */
+.autor{position:fixed;inset:0;z-index:1001;display:none;align-items:center;justify-content:center;padding:1rem;background:rgba(6,10,15,.6);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.autor.on{display:flex}
+.autor-box{position:relative;width:min(640px,100%);max-height:88vh;overflow:auto;background:#0b1118;border:1px solid #c9a96a88;box-shadow:0 20px 60px #000a;padding:2.8rem clamp(1.2rem,4vw,2.4rem) 2rem;text-align:left}
+.autor-box h2{font-family:var(--display);font-weight:400;font-size:clamp(1.8rem,4vw,2.4rem);line-height:1.1;margin:0 0 1.2rem;color:var(--ice)}
+.autor-box p{margin:0 0 1rem;color:var(--ice);line-height:1.65;font-size:1rem}
+.autor-box p:last-child{margin-bottom:0}
+.autor-close{position:absolute;top:.8rem;right:1.1rem;background:none;border:0;cursor:pointer;color:#e8c36a;font-family:var(--type);font-size:.85rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:.45rem .1rem}
+.autor-close:hover,.autor-close:focus-visible{color:#fff}
 </style>
 </head>
 <body>
@@ -325,7 +335,7 @@ dialog.lb::backdrop{background:#05080bee}
     <div class="wrap under">
     <p class="question">¿Hay secretos que la humanidad debería conocer?</p>
     <div class="actions">
-      <a class="btn ember" href="#epocas">Abrir el expediente</a>
+      <button type="button" class="btn ember" id="autorBtn" aria-haspopup="dialog">Sobre el autor</button>
       <a class="btn ghost ember" href="#comprar">Comprar el libro</a>
     </div>
   </div>
@@ -626,6 +636,7 @@ document.addEventListener("click",function(e){
     return;
   }
   var b=t.closest?t.closest("button"):null;
+  if(b&&b.id==="autorBtn")gtag("event","sobre_el_autor");
 },true);
 </script>
 <script>
@@ -663,6 +674,30 @@ function openIt(){p.classList.add("on");p.setAttribute("aria-hidden","false");do
 function ready(){setTimeout(openIt,600);}
 if(img.complete&&img.naturalWidth>0)ready();else{img.addEventListener("load",ready);img.addEventListener("error",function(){p.remove();});}
 p.addEventListener("click",function(e){if(e.target===p||(e.target.closest&&e.target.closest("#xmasClose")))closeIt();});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&p.classList.contains("on"))closeIt();});
+})();
+</script>
+
+<div class="autor" id="autorPop" role="dialog" aria-modal="true" aria-hidden="true" aria-labelledby="autorTitle">
+  <div class="autor-box">
+    <button type="button" class="autor-close" id="autorClose">Cerrar</button>
+    <h2 id="autorTitle">Sobre el autor</h2>
+    <p><strong>Antonio Petit</strong> es diseñador gráfico y publicista. Detrás de <em>Proyecto Aurora</em> hay una historia familiar hecha de silencios y de heroísmo.</p>
+    <p>Su abuelo escapó de la guerra y cruzó el océano junto a sus padres, cargando silencios que nunca terminó de contar, ya sea por miedo o por cerrar capítulos. Como tantos inmigrantes, llevó consigo el peso de un futuro incierto y, aun siendo un niño, lo aceptó con fiereza.</p>
+    <p>Con el tiempo, Antonio abrazó esos relatos fantásticos que fueron contados a cuentagotas, historias que parecían de película. Los moldeó y los mezcló con la ficción, movido por la necesidad de imaginar lo que nunca se dijo y de honrar lo que sí se contó; de rescatar lo que se perdió entre generaciones y devolverlo en palabras.</p>
+    <p>El resultado es una trama pensada para atrapar de principio a fin. <em>Proyecto Aurora</em> es un thriller de ficción, no una novela histórica.</p>
+    <p>También escribió <em>El tren</em> y <em>La final épica de 1987</em>, dos relatos personales llenos de emoción y cariño: uno sobre el amor, la familia y el paso del tiempo, y otro sobre la rivalidad entre hermanos, donde la lealtad está por encima de todo. Puedes leerlos más abajo en esta página.</p>
+    <p>Esta es su primera novela. No la última.</p>
+  </div>
+</div>
+<script>
+(function(){
+var p=document.getElementById("autorPop"),open=document.getElementById("autorBtn"),last=null;
+if(!p||!open)return;
+function closeIt(){p.classList.remove("on");p.setAttribute("aria-hidden","true");document.body.style.overflow="";if(last&&last.focus)last.focus();}
+function openIt(){last=document.activeElement;p.classList.add("on");p.setAttribute("aria-hidden","false");document.body.style.overflow="hidden";var b=document.getElementById("autorClose");if(b)b.focus();}
+open.addEventListener("click",openIt);
+p.addEventListener("click",function(e){if(e.target===p||(e.target.closest&&e.target.closest("#autorClose")))closeIt();});
 document.addEventListener("keydown",function(e){if(e.key==="Escape"&&p.classList.contains("on"))closeIt();});
 })();
 </script>
